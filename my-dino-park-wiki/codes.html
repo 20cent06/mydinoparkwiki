@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codes — My Dino Park Wiki</title>
+<meta name="description" content="Active and expired redeem codes for My Dino Park.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-bar wrap" aria-label="Main navigation">
+    <a class="brand" href="index.html">
+      <span class="mark">MDP</span>
+      <span class="word">MY DINO <em>PARK</em></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">☰ Menu</button>
+    <ul class="nav-links" id="primary-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="how-to-play.html">How to Play</a></li>
+      <li><a href="dinosaurs-eggs.html">Dinosaurs &amp; Eggs</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="caution-strip" aria-hidden="true"></div>
+
+<main class="wrap block">
+  <div class="block-head">
+    <h2>Redeem codes</h2>
+    <span class="tag" id="codes-count"></span>
+  </div>
+
+  <p style="max-width:60ch">Open the in-game codes menu and paste a code below to claim its reward. Codes marked <strong>Expired</strong> no longer work but are kept here for reference.</p>
+
+  <div class="code-grid" id="code-grid" style="margin-top:24px"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Unofficial wiki · My Dino Park</span>
+    <span><a href="dinosaurs-eggs.html">Dinosaurs &amp; Eggs</a> · <a href="how-to-play.html">Guide</a></span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Liste des codes de jeu ajoutée ici
+  const CODES = [
+    { code: "WELCOME", status: "Active", reward: "650$" },
+    { code: "BESTDINOGAME", status: "Active", reward: "1000$" },
+    { code: "DINOSLOVESU", status: "Active", reward: "" },
+    { code: "UPDATE2", status: "Active", reward: "" },
+    { code: "THX4PLAYING", status: "Active", reward: "" }
+  ];
+
+  function codeCardHTML(c) {
+    const isActive = c.status === "Active";
+    return `
+      <div class="code-card">
+        <span class="rarity-pill" data-status="${isActive ? "active" : "expired"}">${c.status}</span>
+        <div class="code-value-row">
+          <code class="code-value">${c.code}</code>
+          <button class="btn copy-btn" type="button" data-code="${c.code}">Copy</button>
+        </div>
+        <p class="code-reward">${c.reward}</p>
+      </div>`;
+  }
+
+  const grid = document.getElementById("code-grid");
+  grid.innerHTML = CODES.map(codeCardHTML).join("");
+  document.getElementById("codes-count").textContent = `${CODES.length} code${CODES.length !== 1 ? "s" : ""} listed`;
+
+  grid.addEventListener("click", async (evt) => {
+    const btn = evt.target.closest(".copy-btn");
+    if (!btn) return;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.code);
+      const original = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    } catch {
+      /* clipboard API unavailable (e.g. opened via file:// in some browsers) */
+      btn.textContent = "Select & copy manually";
+    }
+  });
+</script>
+</body>
+</html>

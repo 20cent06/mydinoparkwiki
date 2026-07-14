@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patch Notes — My Dino Park Wiki</title>
+<meta name="description" content="Update history and patch notes for My Dino Park.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-bar wrap" aria-label="Main navigation">
+    <a class="brand" href="index.html">
+      <span class="mark">MDP</span>
+      <span class="word">MY DINO <em>PARK</em></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">☰ Menu</button>
+    <ul class="nav-links" id="primary-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="how-to-play.html">How to Play</a></li>
+      <li><a href="dinosaurs-eggs.html">Dinosaurs &amp; Eggs</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="caution-strip" aria-hidden="true"></div>
+
+<main class="wrap block">
+  <div class="block-head">
+    <h2>Patch notes</h2>
+    <span class="tag">Most recent first</span>
+  </div>
+
+  <div id="patch-list" style="margin-top:24px"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Unofficial wiki · My Dino Park</span>
+    <span><a href="dinosaurs-eggs.html">Dinosaurs &amp; Eggs</a> · <a href="how-to-play.html">Guide</a></span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Les notes de mise à jour ajoutées ici
+  const PATCHES = [
+    {
+      version: "v2.0.0",
+      date: "July 4, 2026",
+      title: "UPDATE 2: Eggs, Fusions & Decor!",
+      changes: [
+        "<strong>+17 New Dinosaurs</strong> across new dedicated eggs:",
+        "<ul>" +
+          "<li><strong>Abyssal Egg:</strong> Ammonite, Dunkleosteus, Kraken</li>" +
+          "<li><strong>Raptor Egg:</strong> Utahraptor, Microraptor, Dakotaraptor</li>" +
+          "<li><strong>Bug Egg:</strong> Diplocaulus, Arthropleura, Titanoboa</li>" +
+          "<li><strong>Siats Egg:</strong> Siats, Cryolophosaurus, Acrocanthosaurus</li>" +
+          "<li><strong>Skull Egg:</strong> Prime Rex, Skull Crawler, Scorpios Rex</li>" +
+          "<li><strong>Mecha Egg:</strong> Tallneck, Jawstrider</li>" +
+        "</ul>",
+        "<strong>FUSE SYSTEM:</strong> Fuse your Dinos to get even better ones!",
+        "<strong>New Decorations & Building Items:</strong> Customize your park further.",
+        "<strong>+6 New Fences</strong> added to security options.",
+        "New Sign post available.",
+        "Quality of Life improvements & minor Bug Fixes."
+      ]
+    }
+  ];
+
+  function patchCardHTML(p) {
+    const changes = p.changes.map(c => `<li>${c}</li>`).join("");
+    return `
+      <article class="patch-card">
+        <div class="patch-head">
+          <span class="patch-version">${p.version}</span>
+          <span class="patch-date">${p.date}</span>
+        </div>
+        <h3>${p.title}</h3>
+        <ul class="patch-changes">${changes}</ul>
+      </article>`;
+  }
+
+  document.getElementById("patch-list").innerHTML = PATCHES.map(patchCardHTML).join("");
+</script>
+</body>
+</html>

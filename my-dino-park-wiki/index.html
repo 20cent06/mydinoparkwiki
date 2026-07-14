@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dino Park — Wiki</title>
+<meta name="description" content="The Official My Dino Park wiki: game guide, dinosaurs and eggs.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-bar wrap" aria-label="Main navigation">
+    <a class="brand" href="index.html">
+      <span class="mark">Rawr</span>
+      <span class="word">MY DINO <em>PARK</em></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+      ☰ Menu
+    </button>
+    <ul class="nav-links" id="primary-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="how-to-play.html">How to Play</a></li>
+      <li><a href="dinosaurs-eggs.html">Dinosaurs &amp; Eggs</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="caution-strip" aria-hidden="true"></div>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Official wiki</p>
+        <h1>The complete guide to<br><em>My Dino Park</em></h1>
+        <p class="lede">Everything you need to build your park: game mechanics, stats for every dinosaur, and hatch odds for every egg, all in one place.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="how-to-play.html">Start the guide →</a>
+          <a class="btn" href="dinosaurs-eggs.html">View dinosaurs &amp; eggs</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg class="gate-illustration" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="200" cy="150" r="120" fill="none" stroke="var(--amber-dim)" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="200" cy="150" r="90" fill="none" stroke="var(--amber-dim)" stroke-width="1" opacity="0.35"/>
+          <!-- hanging amber -->
+          <path d="M170 40 Q200 30 230 40 L242 80 Q200 100 158 80 Z" fill="url(#amberGrad)" stroke="var(--amber-dim)" stroke-width="1.5" opacity="0.9"/>
+          <circle cx="196" cy="64" r="3.2" fill="#2a1f0a" opacity="0.6"/>
+          <defs>
+            <linearGradient id="amberGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--amber-bright)"/>
+              <stop offset="100%" stop-color="var(--amber-dim)"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="var(--amber-bright)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+            <!-- simplified skeleton silhouette -->
+            <path d="M90 300 Q120 260 160 255 L175 230 Q185 200 220 195 L260 170 Q275 155 270 140 L290 130"/>
+            <path d="M290 130 L300 118 M290 130 L295 145"/>
+            <path d="M175 230 L175 300 M195 235 L200 300 M215 220 L222 295"/>
+            <path d="M160 255 Q130 270 100 260"/>
+          </g>
+          <!-- decorative foliage -->
+          <path d="M40 300 Q55 260 40 220" fill="none" stroke="var(--moss)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          <path d="M40 260 Q20 250 15 225" fill="none" stroke="var(--moss)" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+          <path d="M360 300 Q345 250 362 210" fill="none" stroke="var(--moss)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          <line x1="40" y1="330" x2="360" y2="330" stroke="var(--line-strong)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="block-head">
+      <h2>Where to start</h2>
+      <span class="tag">4 sections</span>
+    </div>
+    <div class="quicknav">
+      <a class="qn-card" href="how-to-play.html">
+        <span class="num">01</span>
+        <span class="go">→</span>
+        <h3>How to Play</h3>
+        <p>Goals, controls, rebirths, and tips to progress fast.</p>
+      </a>
+      <a class="qn-card" href="dinosaurs-eggs.html">
+        <span class="num">02</span>
+        <span class="go">→</span>
+        <h3>Dinosaurs &amp; Eggs</h3>
+        <p>Stats, rarity, habitat, price, and hatch odds for every species and egg in the park.</p>
+      </a>
+      <a class="qn-card" href="codes.html">
+        <span class="num">03</span>
+        <span class="go">→</span>
+        <h3>Codes</h3>
+        <p>Active and expired redeem codes, kept up to date.</p>
+      </a>
+      <a class="qn-card" href="patch-notes.html">
+        <span class="num">04</span>
+        <span class="go">→</span>
+        <h3>Patch Notes</h3>
+        <p>What changed in every recent update to the game.</p>
+      </a>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="amber-divider" aria-hidden="true"><span class="drop"></span></div></div>
+
+  <section class="block wrap">
+    <div class="block-head">
+      <h2>The park by the numbers</h2>
+      <span class="tag">Kept in sync with the database</span>
+    </div>
+    <div class="stat-strip">
+      <div><span class="n" id="stat-dinos">–</span><span class="l">Dinosaurs</span></div>
+      <div><span class="n" id="stat-eggs">–</span><span class="l">Eggs</span></div>
+      <div><span class="n">7</span><span class="l">Rarity tiers</span></div>
+      <div><span class="n" id="stat-mythic">–</span><span class="l">Mythics</span></div>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="block-head">
+      <h2>About this wiki</h2>
+    </div>
+    <p style="max-width:60ch">This site is maintained by the community and isn't affiliated with the My Dino Park developers. The values shown (stats, prices, hatch odds) can change with game updates — worth double-checking in-game if a number looks out of date.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Official wiki · My Dino Park</span>
+    <span><a href="dinosaurs-eggs.html">Dinosaurs &amp; Eggs</a> · <a href="how-to-play.html">Guide</a></span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById("stat-dinos").textContent = DINOSAURS.length;
+  document.getElementById("stat-eggs").textContent = EGGS.length;
+  document.getElementById("stat-mythic").textContent = DINOSAURS.filter(d => d.rarity === "Mythic").length;
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinosaurs &amp; Eggs — My Dino Park Wiki</title>
+<meta name="description" content="Stats, rarity, habitat, price and hatch odds for every dinosaur and egg in My Dino Park.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-bar wrap" aria-label="Main navigation">
+    <a class="brand" href="index.html">
+      <span class="mark">Rawr</span>
+      <span class="word">MY DINO <em>PARK</em></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">☰ Menu</button>
+    <ul class="nav-links" id="primary-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="how-to-play.html">How to Play</a></li>
+      <li><a href="dinosaurs-eggs.html">Dinosaurs &amp; Eggs</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="caution-strip" aria-hidden="true"></div>
+
+<main class="wrap block">
+  <div class="block-head">
+    <h2>Dinosaurs &amp; eggs</h2>
+    <span class="tag">Grouped by egg · click a dino for details</span>
+  </div>
+
+  <div class="filter-bar">
+    <search>
+      <label for="search-input" class="sr-only" style="position:absolute;left:-9999px">Search</label>
+      <input type="search" id="search-input" placeholder="Search a dinosaur or an egg…">
+    </search>
+    <div class="chip-group" role="group" aria-label="Filter by rarity">
+      <button class="chip" data-filter="rarity" data-value="all" aria-pressed="true">All rarities</button>
+      <button class="chip" data-filter="rarity" data-value="common" aria-pressed="false">Common</button>
+      <button class="chip" data-filter="rarity" data-value="uncommon" aria-pressed="false">Uncommon</button>
+      <button class="chip" data-filter="rarity" data-value="rare" aria-pressed="false">Rare</button>
+      <button class="chip" data-filter="rarity" data-value="epic" aria-pressed="false">Epic</button>
+      <button class="chip" data-filter="rarity" data-value="legendary" aria-pressed="false">Legendary</button>
+      <button class="chip" data-filter="rarity" data-value="mythic" aria-pressed="false">Mythic</button>
+      <button class="chip" data-filter="rarity" data-value="limited" aria-pressed="false">Limited</button>
+    </div>
+  </div>
+
+  <p class="result-count" id="result-count"></p>
+
+  <div id="egg-sections"></div>
+  <p class="empty-state" id="empty-state">Nothing matches your search.</p>
+</main>
+
+<!-- Detail dialog, shared by every tile -->
+<dialog id="specimen-dialog">
+  <div class="dialog-head">
+    <div>
+      <span class="rarity-pill" data-rarity="common">Rarity</span>
+      <h3>Specimen name</h3>
+    </div>
+    <button class="dialog-close" id="dialog-close" aria-label="Close">✕</button>
+  </div>
+  <div class="dialog-body">
+    <div class="icon-big">🦖</div>
+    <div class="dialog-stats"></div>
+    <p class="dialog-source"></p>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Unofficial wiki · My Dino Park</span>
+    <span><a href="dinosaurs-eggs.html">Dinosaurs &amp; Eggs</a> · <a href="how-to-play.html">Guide</a></span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
